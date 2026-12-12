@@ -241,10 +241,9 @@
       "shortDescription": "Control LG Air Conditioner from your mobile device."
     },
     {
-      "slug": "remote-for-aman-ac",
-      "name": "Remote For Aman AC",
-      "playTitle": "Remote For  Aman AC",
-      "brand": "Aman",
+      "slug": "remote-for-amana-ac",
+      "name": "Remote For Amana AC",
+      "brand": "Amana",
       "type": "ir-ac-remote",
       "packageId": "com.acremotesmarthome.amanaac",
       "version": "1.0.0",
@@ -254,7 +253,7 @@
       "hasIap": false,
       "playUpdated": "Nov 25, 2026",
       "playReleased": "Nov 24, 2026",
-      "shortDescription": "Control Aman Air Conditioner from your mobile device."
+      "shortDescription": "Control Amana Air Conditioner from your mobile device."
     },
     {
       "slug": "remote-for-electrolux-ac",

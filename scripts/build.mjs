@@ -670,19 +670,21 @@ function renderAppPolicyPage(app) {
 
 function renderSitemap() {
   const urls = [
-    { loc: `${developer.siteUrl}/`, priority: "1.0" },
-    { loc: `${developer.siteUrl}/privacy/`, priority: "0.9" },
+    { loc: `${developer.siteUrl}/`, lastmod: developer.lastUpdatedIso, priority: "1.0" },
+    { loc: `${developer.siteUrl}/privacy/`, lastmod: developer.lastUpdatedIso, priority: "0.9" },
     ...apps.map((app) => ({
       loc: `${developer.siteUrl}/privacy/${app.slug}.html`,
+      lastmod: developer.lastUpdatedIso,
       priority: "0.8"
-    }))
+    })),
+    { loc: `${developer.siteUrl}/privacy/splitzy.html`, lastmod: "2026-12-11", priority: "0.8" }
   ];
 
   const entries = urls
     .map(
       (u) => `  <url>
     <loc>${escapeHtml(u.loc)}</loc>
-    <lastmod>${developer.lastUpdatedIso}</lastmod>
+    <lastmod>${u.lastmod}</lastmod>
     <priority>${u.priority}</priority>
   </url>`
     )
