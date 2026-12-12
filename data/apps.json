@@ -53,8 +53,8 @@
       ]
     },
     {
-      "slug": "ac-remote-for-aux",
-      "name": "AC Remote For Aux",
+      "slug": "remote-for-aux-ac",
+      "name": "Remote For Aux AC",
       "brand": "Aux",
       "type": "ir-ac-remote",
       "packageId": "com.acremotesmarthome.auxac",
@@ -65,7 +65,7 @@
       "hasIap": false,
       "playUpdated": "Nov 25, 2026",
       "playReleased": "Nov 25, 2026",
-      "shortDescription": "AC Remote For Aux - No Setup! Simple. Effective. Control.",
+      "shortDescription": "Remote For Aux AC - No Setup! Simple. Effective. Control.",
       "functionalitySummary": "Independent infrared (IR) air conditioner remote crafted for Aux AC units. Uses your Android device's built-in IR transmitter to control indoor climate settings directly without external pairing or account registration.",
       "permissions": [
         {
