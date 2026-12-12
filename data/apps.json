@@ -359,6 +359,51 @@
       "playUpdated": "Nov 24, 2026",
       "playReleased": "Nov 24, 2026",
       "shortDescription": "Control Carrier Air Conditioner from your mobile device."
+    },
+    {
+      "slug": "remote-for-daikin-ac",
+      "name": "Remote For Daikin AC",
+      "brand": "Daikin",
+      "type": "ir-ac-remote",
+      "packageId": "com.acremotesmarthome.daikinac",
+      "version": "1.0.0",
+      "minAndroid": "7.0 and up",
+      "contentRating": "Rated for 3+",
+      "hasAds": true,
+      "hasIap": false,
+      "playUpdated": "Nov 25, 2026",
+      "playReleased": "Nov 24, 2026",
+      "shortDescription": "Control Daikin Air Conditioner from your mobile device."
+    },
+    {
+      "slug": "remote-for-toshiba-ac",
+      "name": "Remote for Toshiba AC",
+      "brand": "Toshiba",
+      "type": "ir-ac-remote",
+      "packageId": "com.acremotesmarthome.toshibaac",
+      "version": "1.0.0",
+      "minAndroid": "7.0 and up",
+      "contentRating": "Rated for 3+",
+      "hasAds": true,
+      "hasIap": false,
+      "playUpdated": "Dec 1, 2026",
+      "playReleased": "Dec 1, 2026",
+      "shortDescription": "Control Toshiba Air Conditioner from your mobile device."
+    },
+    {
+      "slug": "remote-for-midea-ac",
+      "name": "Remote for Midea AC",
+      "brand": "Midea",
+      "type": "ir-ac-remote",
+      "packageId": "com.acremotesmarthome.mideaac",
+      "version": "1.0.0",
+      "minAndroid": "7.0 and up",
+      "contentRating": "Rated for 3+",
+      "hasAds": true,
+      "hasIap": false,
+      "playUpdated": "Nov 25, 2026",
+      "playReleased": "Nov 25, 2026",
+      "shortDescription": "Control Midea Air Conditioner from your mobile device."
     }
   ]
 }
