@@ -92,7 +92,7 @@ function renderHeader(activeKey) {
   const navItems = [
     { key: "home", href: "/", label: "All Apps" },
     { key: "overview", href: "/privacy/", label: "General Policy" },
-    { key: "tv-remote", href: "/privacy/custom-tv-remote.html", label: "Custom TV Remote" }
+    { key: "tv-remote", href: "/privacy/smart-tv-remote-control.html", label: "Smart TV Remote Control" }
   ];
 
   const linksHtml = navItems
@@ -250,7 +250,7 @@ function renderHomePage() {
 
   const head = renderHead({
     title: `${developer.name} Privacy Policies — All ${apps.length} Android Apps`,
-    description: `Official Privacy Policy directory for all ${apps.length} Android applications published by ${developer.name} on Google Play, including Custom TV Remote and IR AC Remote apps.`,
+    description: `Official Privacy Policy directory for all ${apps.length} Android applications published by ${developer.name} on Google Play, including Smart TV Remote Control and IR AC Remote apps.`,
     canonicalPath: "/",
     jsonLd
   });
@@ -408,7 +408,7 @@ function renderGeneralPolicyPage() {
               Homnest does not directly collect, store, sell, rent, or share personally identifiable information (such as your name, physical address, payment card details, or personal media) on Homnest servers. In accordance with our Google Play Data Safety declarations, our apps do not directly collect or share user data, and network traffic handled by integrated platform and advertising SDKs is encrypted in transit.
             </p>
             <p>
-              While Homnest collects no personal data directly, our apps integrate <strong>Google AdMob</strong> to display advertisements (and <strong>Google Play Services / Google Play Billing</strong> for licensing and optional Pro upgrades in Custom TV Remote). Those third-party SDKs may automatically collect technical device or advertising identifiers subject to their own privacy policies.
+              While Homnest collects no personal data directly, our apps integrate <strong>Google AdMob</strong> to display advertisements (and <strong>Google Play Services / Google Play Billing</strong> for licensing and optional Pro upgrades in Smart TV Remote Control). Those third-party SDKs may automatically collect technical device or advertising identifiers subject to their own privacy policies.
             </p>
           </section>
 
@@ -419,7 +419,7 @@ function renderGeneralPolicyPage() {
                 <strong>Google AdMob:</strong> Displays advertisements in our free ad-supported applications. Google AdMob may process your device's Advertising ID, IP address, app interaction events, and technical diagnostics to serve and measure ads. See <a class="policy-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a class="policy-link" href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">How Google uses AdMob data</a>.
               </li>
               <li>
-                <strong>Google Play Services &amp; Google Play Billing:</strong> Used for Google Play license verification across all apps and for processing the optional one-time Pro in-app purchase in <strong>Custom TV Remote</strong>. Homnest never sees or stores your payment details.
+                <strong>Google Play Services &amp; Google Play Billing:</strong> Used for Google Play license verification across all apps and for processing the optional one-time Pro in-app purchase in <strong>Smart TV Remote Control</strong>. Homnest never sees or stores your payment details.
               </li>
             </ul>
           </section>
