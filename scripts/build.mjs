@@ -8,6 +8,7 @@ const dataPath = path.join(rootDir, "data", "apps.json");
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
 const { developer, apps } = data;
+const publishedApps = apps.filter((a) => a.published !== false);
 
 const DEFAULT_IR_PERMISSIONS = [
   {
@@ -184,7 +185,7 @@ function renderFooter() {
     <div class="container footer-inner">
       <p>&copy; 2026 ${escapeHtml(developer.name)} &bull; ${escapeHtml(developer.tagline)}</p>
       <ul class="footer-links">
-        <li><a href="/">All Apps (${apps.length})</a></li>
+        <li><a href="/">All Apps (${publishedApps.length})</a></li>
         <li><a href="/privacy/">General Policy</a></li>
         <li><a href="${escapeHtml(developer.playStoreDeveloperUrl)}" target="_blank" rel="noopener noreferrer">Google Play</a></li>
         <li><a href="${escapeHtml(developer.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -195,10 +196,10 @@ function renderFooter() {
 }
 
 function renderHomePage() {
-  const irCount = apps.filter((a) => a.type === "ir-ac-remote").length;
-  const tvCount = apps.filter((a) => a.type === "tv-remote").length;
+  const irCount = publishedApps.filter((a) => a.type === "ir-ac-remote").length;
+  const tvCount = publishedApps.filter((a) => a.type === "tv-remote").length;
 
-  const cardsHtml = apps
+  const cardsHtml = publishedApps
     .map((app) => {
       const isTv = app.type === "tv-remote";
       const typeLabel = isTv ? "Wi-Fi TV Remote" : "IR AC Remote";
@@ -238,7 +239,7 @@ function renderHomePage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: `${developer.name} Privacy Policies`,
-    description: `Dedicated privacy policies for all ${apps.length} Android applications published by ${developer.name} on Google Play.`,
+    description: `Dedicated privacy policies for all ${publishedApps.length} Android applications published by ${developer.name} on Google Play.`,
     url: `${developer.siteUrl}/`,
     publisher: {
       "@type": "Organization",
@@ -249,8 +250,8 @@ function renderHomePage() {
   };
 
   const head = renderHead({
-    title: `${developer.name} Privacy Policies — All ${apps.length} Android Apps`,
-    description: `Official Privacy Policy directory for all ${apps.length} Android applications published by ${developer.name} on Google Play, including Smart TV Remote Control and IR AC Remote apps.`,
+    title: `${developer.name} Privacy Policies — All ${publishedApps.length} Android Apps`,
+    description: `Official Privacy Policy directory for all ${publishedApps.length} Android applications published by ${developer.name} on Google Play, including Smart TV Remote Control and IR AC Remote apps.`,
     canonicalPath: "/",
     jsonLd
   });
@@ -274,7 +275,7 @@ function renderHomePage() {
         <p class="meta-line">
           <span>Last Updated: ${escapeHtml(developer.lastUpdated)}</span>
           <span>&bull;</span>
-          <span>${apps.length} Published Applications</span>
+          <span>${publishedApps.length} Published Applications</span>
           <span>&bull;</span>
           <span><a class="policy-link" href="${escapeHtml(developer.playStoreDeveloperUrl)}" target="_blank" rel="noopener noreferrer">Google Play Developer Profile &nearr;</a></span>
         </p>
@@ -283,7 +284,7 @@ function renderHomePage() {
       <section class="stats-grid" aria-label="Privacy Summary">
         <div class="stat-card">
           <span class="stat-label">Published Apps</span>
-          <span class="stat-value">${apps.length} Android Apps</span>
+          <span class="stat-value">${publishedApps.length} Android Apps</span>
         </div>
         <div class="stat-card">
           <span class="stat-label">Direct Data Collection</span>
@@ -317,7 +318,7 @@ function renderHomePage() {
           </div>
 
           <div class="filter-group" role="group" aria-label="Filter by app category">
-            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (${apps.length})</button>
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (${publishedApps.length})</button>
             <button class="filter-btn" type="button" data-filter="tv-remote" aria-pressed="false">TV Remote (${tvCount})</button>
             <button class="filter-btn" type="button" data-filter="ir-ac-remote" aria-pressed="false">IR AC Remotes (${irCount})</button>
           </div>
@@ -325,7 +326,7 @@ function renderHomePage() {
       </search>
 
       <p id="results-status" class="results-status" aria-live="polite">
-        Showing all ${apps.length} published Android applications
+        Showing all ${publishedApps.length} published Android applications
       </p>
 
       <section class="apps-grid" aria-label="Published applications">
@@ -347,7 +348,7 @@ function renderHomePage() {
 }
 
 function renderGeneralPolicyPage() {
-  const appLinksHtml = apps
+  const appLinksHtml = publishedApps
     .map(
       (app) =>
         `<li><a class="policy-link" href="/privacy/${escapeHtml(app.slug)}.html">${escapeHtml(app.name)}</a> <span class="pkg-inline">(${escapeHtml(app.packageId)})</span></li>`
@@ -365,7 +366,7 @@ function renderGeneralPolicyPage() {
 
   const head = renderHead({
     title: `General Privacy Policy — ${developer.name}`,
-    description: `General Privacy Policy overview for all ${apps.length} Android applications developed by ${developer.name}, with direct links to each app's dedicated policy.`,
+    description: `General Privacy Policy overview for all ${publishedApps.length} Android applications developed by ${developer.name}, with direct links to each app's dedicated policy.`,
     canonicalPath: "/privacy/",
     jsonLd
   });
@@ -381,7 +382,7 @@ function renderGeneralPolicyPage() {
           <a class="back-link" href="/">&larr; Back to All Apps</a>
           <div class="badge-row">
             <span class="pill pill-emerald">${escapeHtml(developer.name)} Legal Overview</span>
-            <span class="pill">${apps.length} Apps Covered</span>
+            <span class="pill">${publishedApps.length} Apps Covered</span>
           </div>
           <h1 class="page-title">General Privacy Policy</h1>
           <p class="page-lead">
@@ -478,13 +479,16 @@ function renderAppPolicyPage(app) {
     ? `<li><strong>Google Play Services &amp; Google Play Billing:</strong> Used for app license verification and processing the optional one-time Pro in-app purchase (unlocking Custom Remote Builder, Smart Automations, unlimited devices, and Full-Screen Mode). All billing transactions are handled directly by Google Play; Homnest never accesses or stores your credit card or payment information.</li>`
     : `<li><strong>Google Play Services:</strong> Used solely for Google Play license verification and standard app distribution integrity.</li>`;
 
+  const pageLastUpdated = app.lastUpdated || developer.lastUpdated;
+  const pageLastUpdatedIso = app.lastUpdatedIso || developer.lastUpdatedIso;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `Privacy Policy — ${app.name}`,
     description: `Official Privacy Policy for ${app.name} (${app.packageId}) developed by ${developer.name}.`,
     url: fullUrl,
-    dateModified: developer.lastUpdatedIso,
+    dateModified: pageLastUpdatedIso,
     about: {
       "@type": "SoftwareApplication",
       name: app.name,
@@ -534,7 +538,7 @@ function renderAppPolicyPage(app) {
             Official privacy policy for <strong>${escapeHtml(app.name)}</strong> (<code class="mono">${escapeHtml(app.packageId)}</code>), developed and published by <strong>${escapeHtml(developer.name)}</strong> on Google Play.
           </p>
           <p class="meta-line">
-            <span>Last Updated: ${escapeHtml(developer.lastUpdated)}</span>
+            <span>Last Updated: ${escapeHtml(pageLastUpdated)}</span>
             <span>&bull;</span>
             <span>Version: ${escapeHtml(app.version)}</span>
             <span>&bull;</span>
@@ -674,7 +678,7 @@ function renderSitemap() {
     { loc: `${developer.siteUrl}/privacy/`, lastmod: developer.lastUpdatedIso, priority: "0.9" },
     ...apps.map((app) => ({
       loc: `${developer.siteUrl}/privacy/${app.slug}.html`,
-      lastmod: developer.lastUpdatedIso,
+      lastmod: app.lastUpdatedIso || developer.lastUpdatedIso,
       priority: "0.8"
     })),
     { loc: `${developer.siteUrl}/privacy/splitzy.html`, lastmod: "2026-12-11", priority: "0.8" }
