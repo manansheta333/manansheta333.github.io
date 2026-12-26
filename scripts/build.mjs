@@ -683,7 +683,8 @@ function renderSitemap() {
     })),
     { loc: `${developer.siteUrl}/privacy/splitzy.html`, lastmod: "2026-12-11", priority: "0.8" },
     { loc: `${developer.siteUrl}/privacy/universal-projector-remote.html`, lastmod: "2026-12-22", priority: "0.8" },
-    { loc: `${developer.siteUrl}/privacy/universal-ac-remote.html`, lastmod: "2026-12-22", priority: "0.8" }
+    { loc: `${developer.siteUrl}/privacy/universal-ac-remote.html`, lastmod: "2026-12-22", priority: "0.8" },
+    { loc: `${developer.siteUrl}/privacy/cast-to-tv-screen-mirroring.html`, lastmod: "2026-12-26", priority: "0.8" }
   ];
 
   const entries = urls
