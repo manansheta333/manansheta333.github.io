@@ -14,7 +14,7 @@ const DEFAULT_IR_PERMISSIONS = [
   {
     name: "Transmit infrared",
     purpose:
-      "Required to emit infrared (IR) signals from your Android device's built-in IR blaster to control compatible air conditioner units."
+      "Required to emit infrared (IR) signals from your Android device's built-in IR blaster to control compatible hardware."
   },
   {
     name: "Control vibration",
@@ -22,12 +22,12 @@ const DEFAULT_IR_PERMISSIONS = [
   },
   {
     name: "Prevent device from sleeping",
-    purpose: "Keeps the screen awake and responsive while you are actively operating your air conditioner."
+    purpose: "Keeps the screen awake and responsive while you are actively operating your device."
   },
   {
     name: "View network connections & Full network access",
     purpose:
-      "Used exclusively to fetch and display advertisements via Google AdMob and perform Google Play license checks. Infrared remote commands are transmitted locally without sending AC control data to external servers."
+      "Used exclusively to fetch and display advertisements and perform Google Play license checks. Infrared remote commands are transmitted locally without sending control data to external servers."
   },
   {
     name: "Google Play license check",
@@ -196,23 +196,30 @@ function renderFooter() {
 }
 
 function renderHomePage() {
-  const irCount = publishedApps.filter((a) => a.type === "ir-ac-remote").length;
-  const tvCount = publishedApps.filter((a) => a.type === "tv-remote").length;
+  const tvCastingCount = publishedApps.filter((a) => a.type === "tv-casting").length;
+  const irCount = publishedApps.filter((a) => a.type === "universal-ir").length;
+  const financeCount = publishedApps.filter((a) => a.type === "finance").length;
 
   const cardsHtml = publishedApps
     .map((app) => {
-      const isTv = app.type === "tv-remote";
-      const typeLabel = isTv ? "Wi-Fi TV Remote" : "IR AC Remote";
-      const typePillClass = isTv ? "pill pill-sky" : "pill pill-emerald";
-      const extraPill = app.hasIap
-        ? '<span class="pill pill-amber">Ads &amp; Pro IAP</span>'
-        : '<span class="pill">Contains Ads</span>';
-      const searchStr = `${app.name} ${app.brand} ${app.packageId} ${typeLabel}`.toLowerCase();
+      const typePillClass =
+        app.type === "tv-casting"
+          ? "pill pill-sky"
+          : app.type === "universal-ir"
+            ? "pill pill-emerald"
+            : "pill pill-amber";
+      const statusClass =
+        app.statusLabel === "Live on Play Store"
+          ? "pill pill-emerald"
+          : app.statusLabel === "In Play Review"
+            ? "pill pill-amber"
+            : "pill";
+      const searchStr = `${app.name} ${app.brand} ${app.packageId} ${app.typeLabel} ${app.statusLabel}`.toLowerCase();
 
       return `<article class="app-card" data-type="${escapeHtml(app.type)}" data-search="${escapeHtml(searchStr)}">
           <div class="app-card-top">
-            <span class="${typePillClass}">${escapeHtml(typeLabel)}</span>
-            ${extraPill}
+            <span class="${typePillClass}">${escapeHtml(app.typeLabel)}</span>
+            <span class="${statusClass}">${escapeHtml(app.statusLabel)}</span>
           </div>
           <div>
             <h2 class="app-card-title">
@@ -239,7 +246,7 @@ function renderHomePage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: `${developer.name} Privacy Policies`,
-    description: `Dedicated privacy policies for all ${publishedApps.length} Android applications published by ${developer.name} on Google Play.`,
+    description: `Dedicated privacy policies for all ${publishedApps.length} Android applications by ${developer.name}, including Smart TV Remote Control, Universal AC Remote, Universal Projector Remote, Cast to TV - Screen Mirroring, and Splitzy.`,
     url: `${developer.siteUrl}/`,
     publisher: {
       "@type": "Organization",
@@ -251,7 +258,7 @@ function renderHomePage() {
 
   const head = renderHead({
     title: `${developer.name} Privacy Policies — All ${publishedApps.length} Android Apps`,
-    description: `Official Privacy Policy directory for all ${publishedApps.length} Android applications published by ${developer.name} on Google Play, including Smart TV Remote Control and IR AC Remote apps.`,
+    description: `Official Privacy Policy directory for ${developer.name} Android applications: Smart TV Remote Control, Universal AC Remote, Universal Projector Remote, Cast to TV - Screen Mirroring, and Splitzy.`,
     canonicalPath: "/",
     jsonLd
   });
@@ -265,17 +272,17 @@ function renderHomePage() {
       <section class="page-hero">
         <div class="badge-row">
           <span class="pill pill-emerald">Google Play Developer: ${escapeHtml(developer.name)}</span>
-          <span class="pill">Android 7.0+</span>
+          <span class="pill">Android 6.0+</span>
           <span class="pill">Rated for 3+</span>
         </div>
         <h1 class="page-title">App Privacy Policies</h1>
         <p class="page-lead">
-          Transparent, app-specific privacy disclosures for every Android application published by <strong>${escapeHtml(developer.name)}</strong> on Google Play. Select an app below to view its permissions, local data handling, and third-party SDK practices.
+          Transparent, app-specific privacy disclosures for <strong>${escapeHtml(developer.name)}</strong> Android applications — covering our active remote, casting, universal IR, and finance apps. Select an app below to view its permissions, data handling, and third-party SDK practices.
         </p>
         <p class="meta-line">
           <span>Last Updated: ${escapeHtml(developer.lastUpdated)}</span>
           <span>&bull;</span>
-          <span>${publishedApps.length} Published Applications</span>
+          <span>${publishedApps.length} Active &amp; Upcoming Apps</span>
           <span>&bull;</span>
           <span><a class="policy-link" href="${escapeHtml(developer.playStoreDeveloperUrl)}" target="_blank" rel="noopener noreferrer">Google Play Developer Profile &nearr;</a></span>
         </p>
@@ -283,16 +290,16 @@ function renderHomePage() {
 
       <section class="stats-grid" aria-label="Privacy Summary">
         <div class="stat-card">
-          <span class="stat-label">Published Apps</span>
+          <span class="stat-label">Active Lineup</span>
           <span class="stat-value">${publishedApps.length} Android Apps</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Direct Data Collection</span>
-          <span class="stat-value">None (Local Operation)</span>
+          <span class="stat-label">Play Store Status</span>
+          <span class="stat-value">1 Live &bull; 2 In Review &bull; 2 Upcoming</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Advertising SDK</span>
-          <span class="stat-value">Google AdMob</span>
+          <span class="stat-label">SDK Transparency</span>
+          <span class="stat-value">AdMob, Meta, Firebase</span>
         </div>
         <div class="stat-card">
           <span class="stat-label">Transport Security</span>
@@ -312,29 +319,30 @@ function renderHomePage() {
               id="app-search"
               class="search-input"
               type="search"
-              placeholder="Search by app name, brand, or package ID..."
+              placeholder="Search by app name, category, or package ID..."
               autocomplete="off"
             >
           </div>
 
           <div class="filter-group" role="group" aria-label="Filter by app category">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (${publishedApps.length})</button>
-            <button class="filter-btn" type="button" data-filter="tv-remote" aria-pressed="false">TV Remote (${tvCount})</button>
-            <button class="filter-btn" type="button" data-filter="ir-ac-remote" aria-pressed="false">IR AC Remotes (${irCount})</button>
+            <button class="filter-btn" type="button" data-filter="tv-casting" aria-pressed="false">TV &amp; Casting (${tvCastingCount})</button>
+            <button class="filter-btn" type="button" data-filter="universal-ir" aria-pressed="false">Universal IR (${irCount})</button>
+            <button class="filter-btn" type="button" data-filter="finance" aria-pressed="false">Finance (${financeCount})</button>
           </div>
         </div>
       </search>
 
       <p id="results-status" class="results-status" aria-live="polite">
-        Showing all ${publishedApps.length} published Android applications
+        Showing all ${publishedApps.length} published and upcoming Android applications
       </p>
 
-      <section class="apps-grid" aria-label="Published applications">
+      <section class="apps-grid" aria-label="Applications">
         ${cardsHtml}
       </section>
 
       <div id="empty-state" class="empty-state" hidden>
-        <p>No applications matched your search. Try another brand name or clear the filter.</p>
+        <p>No applications matched your search. Try another keyword or clear the filter.</p>
       </div>
 
       ${renderContactCard(null)}
@@ -351,7 +359,7 @@ function renderGeneralPolicyPage() {
   const appLinksHtml = publishedApps
     .map(
       (app) =>
-        `<li><a class="policy-link" href="/privacy/${escapeHtml(app.slug)}.html">${escapeHtml(app.name)}</a> <span class="pkg-inline">(${escapeHtml(app.packageId)})</span></li>`
+        `<li><a class="policy-link" href="/privacy/${escapeHtml(app.slug)}.html">${escapeHtml(app.name)}</a> <span class="pkg-inline">(${escapeHtml(app.packageId)} &mdash; ${escapeHtml(app.statusLabel)})</span></li>`
     )
     .join("\n            ");
 
@@ -359,14 +367,14 @@ function renderGeneralPolicyPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `General Privacy Policy — ${developer.name}`,
-    description: `Overview privacy policy and directory for all Android applications published by ${developer.name}.`,
+    description: `Overview privacy policy and directory for all ${publishedApps.length} Android applications by ${developer.name}.`,
     url: `${developer.siteUrl}/privacy/`,
     dateModified: developer.lastUpdatedIso
   };
 
   const head = renderHead({
     title: `General Privacy Policy — ${developer.name}`,
-    description: `General Privacy Policy overview for all ${publishedApps.length} Android applications developed by ${developer.name}, with direct links to each app's dedicated policy.`,
+    description: `General Privacy Policy overview for ${developer.name} Android applications, with direct links to each app's dedicated policy.`,
     canonicalPath: "/privacy/",
     jsonLd
   });
@@ -386,7 +394,7 @@ function renderGeneralPolicyPage() {
           </div>
           <h1 class="page-title">General Privacy Policy</h1>
           <p class="page-lead">
-            Applies across all Android applications published by <strong>${escapeHtml(developer.legalName)}</strong> on Google Play. For Google Play Console compliance and permission-level details, select an app's dedicated policy URL below.
+            Overview across all active and upcoming Android applications by <strong>${escapeHtml(developer.legalName)}</strong>. For Google Play Console compliance and app-specific permissions, select an app's dedicated policy URL below.
           </p>
           <p class="meta-line">
             <span>Last Updated: ${escapeHtml(developer.lastUpdated)}</span>
@@ -399,28 +407,34 @@ function renderGeneralPolicyPage() {
           <section class="policy-card" id="introduction">
             <h2>1. Introduction</h2>
             <p>
-              <strong>${escapeHtml(developer.legalName)}</strong> ("we", "our", or "us") builds practical Android utility applications, including Wi-Fi Android TV / Google TV remote controls and Infrared (IR) Air Conditioner remote controls. We respect your privacy and design our apps to operate locally without requiring user accounts or collecting personal information directly.
+              <strong>${escapeHtml(developer.legalName)}</strong> ("we", "our", or "us") builds Android utility, smart remote, screen casting, and personal finance applications. We respect your privacy and collect or process only the minimum data necessary for each app's documented functionality.
             </p>
           </section>
 
           <section class="policy-card" id="data-collection">
-            <h2>2. Direct Data Collection &amp; Google Play Data Safety</h2>
+            <h2>2. Data Collection &amp; Google Play Data Safety</h2>
             <p>
-              Homnest does not directly collect, store, sell, rent, or share personally identifiable information (such as your name, physical address, payment card details, or personal media) on Homnest servers. In accordance with our Google Play Data Safety declarations, our apps do not directly collect or share user data, and network traffic handled by integrated platform and advertising SDKs is encrypted in transit.
+              Our local utility, IR remote, and Wi-Fi casting apps (<strong>Smart TV Remote Control</strong>, <strong>Universal AC Remote</strong>, <strong>Universal Projector Remote</strong>, and <strong>Cast to TV - Screen Mirroring</strong>) operate without requiring a user account and do not directly collect or share your personal files or remote commands on Homnest servers. Integrated ad/platform SDKs may automatically process device or advertising identifiers under their own policies.
             </p>
             <p>
-              While Homnest collects no personal data directly, our apps integrate <strong>Google AdMob</strong> to display advertisements (and <strong>Google Play Services / Google Play Billing</strong> for licensing and optional Pro upgrades in Smart TV Remote Control). Those third-party SDKs may automatically collect technical device or advertising identifiers subject to their own privacy policies.
+              <strong>Splitzy</strong> (our shared expense and bill-splitting app) uses Google Firebase Authentication and Cloud Firestore strictly to synchronize your account, groups, expenses, settlements, and push notification preferences across group members, with full in-app and web account deletion support.
             </p>
           </section>
 
           <section class="policy-card" id="third-party-sdks">
-            <h2>3. Third-Party SDKs Used</h2>
+            <h2>3. Third-Party SDKs Used Across Apps</h2>
             <ul class="policy-list">
               <li>
-                <strong>Google AdMob:</strong> Displays advertisements in our free ad-supported applications. Google AdMob may process your device's Advertising ID, IP address, app interaction events, and technical diagnostics to serve and measure ads. See <a class="policy-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a class="policy-link" href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">How Google uses AdMob data</a>.
+                <strong>Google AdMob &amp; User Messaging Platform (UMP):</strong> Used to display advertisements and privacy consent prompts in ad-supported utility apps. See <a class="policy-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a class="policy-link" href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">How Google uses AdMob data</a>.
               </li>
               <li>
-                <strong>Google Play Services &amp; Google Play Billing:</strong> Used for Google Play license verification across all apps and for processing the optional one-time Pro in-app purchase in <strong>Smart TV Remote Control</strong>. Homnest never sees or stores your payment details.
+                <strong>Meta Audience Network (AdMob Mediation):</strong> Used as an AdMob mediation partner in <strong>Universal AC Remote</strong> and <strong>Universal Projector Remote</strong>. See <a class="policy-link" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a>.
+              </li>
+              <li>
+                <strong>Google Firebase &amp; Google Sign-In:</strong> Used in <strong>Splitzy</strong> for authentication, Firestore ledger synchronization, and Firebase Cloud Messaging notifications.
+              </li>
+              <li>
+                <strong>Google Play Services &amp; Google Play Billing:</strong> Used for app compatibility, licensing, and the optional one-time Pro unlock in <strong>Smart TV Remote Control</strong>.
               </li>
             </ul>
           </section>
@@ -428,14 +442,14 @@ function renderGeneralPolicyPage() {
           <section class="policy-card" id="children">
             <h2>4. Children's Privacy</h2>
             <p>
-              All Homnest applications on Google Play are rated for ages 3+ as general utility tools. We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). If you believe a child has provided personal data through a support inquiry or third-party service, contact us and we will promptly address it.
+              Homnest applications on Google Play are rated for ages 3+ and are not directed toward collecting personal data from children under 13 (or the applicable age of digital consent in your jurisdiction). If you believe a child has shared personal data with us, contact us and we will promptly address it.
             </p>
           </section>
 
           <section class="policy-card" id="app-directory">
             <h2>5. Individual App Privacy Policy URLs</h2>
             <p>
-              Each published Homnest application has its own dedicated Privacy Policy page tailored to its specific functionality and Android permissions:
+              Each Homnest application has its own dedicated Privacy Policy page tailored to its specific functionality, permissions, and SDKs:
             </p>
             <ul class="policy-list">
               ${appLinksHtml}
@@ -455,18 +469,14 @@ function renderGeneralPolicyPage() {
 }
 
 function renderAppPolicyPage(app) {
-  const isTv = app.type === "tv-remote";
+  const isTv = app.type === "tv-casting";
   const permissions = app.permissions || DEFAULT_IR_PERMISSIONS;
   const canonicalPath = `/privacy/${app.slug}.html`;
   const fullUrl = `${developer.siteUrl}${canonicalPath}`;
 
-  const functionalityText = isTv
-    ? app.functionalitySummary
-    : `<strong>${escapeHtml(app.name)}</strong> is an independent infrared (IR) remote control utility designed for <strong>${escapeHtml(app.brand)}</strong> air conditioners. It uses your Android device's built-in IR blaster hardware to send standard climate-control commands directly to compatible ${escapeHtml(app.brand)} AC units. No user account, login, or cloud pairing is required, and IR commands are transmitted locally from your device. This app operates independently and is not affiliated with, endorsed by, or sponsored by ${escapeHtml(app.brand)}.`;
+  const functionalityText = app.functionalitySummary;
 
-  const localDataText = isTv
-    ? `Your paired TV connection profiles, custom remote builder layouts, app shortcut configurations, and smart automation sequences are stored strictly locally on your Android device. Voice search or voice input triggered via the Microphone permission is streamed directly to your paired Android TV over your local Wi-Fi network and is never recorded, stored, or uploaded to Homnest servers.`
-    : `All remote button layouts, vibration preferences, and IR control actions operate locally on your Android device. <strong>${escapeHtml(app.name)}</strong> does not require account registration and does not transmit your air conditioner usage or remote commands to Homnest servers.`;
+  const localDataText = `Your paired TV connection profiles, custom remote builder layouts, app shortcut configurations, and smart automation sequences are stored strictly locally on your Android device. Voice search or voice input triggered via the Microphone permission is streamed directly to your paired Android TV over your local Wi-Fi network and is never recorded, stored, or uploaded to Homnest servers.`;
 
   const permissionsListHtml = permissions
     .map(
@@ -513,14 +523,14 @@ function renderAppPolicyPage(app) {
 
   const typeBadge = isTv
     ? '<span class="pill pill-sky">Wi-Fi Android TV Remote</span>'
-    : '<span class="pill pill-emerald">IR Air Conditioner Remote</span>';
+    : '<span class="pill pill-emerald">Utility App</span>';
   const monetizationBadge = app.hasIap
     ? '<span class="pill pill-amber">Contains Ads &bull; One-Time Pro IAP</span>'
     : '<span class="pill">Contains Ads &bull; No IAP</span>';
 
   return `${head}
 <body>
-  ${renderHeader(isTv ? "tv-remote" : "")}
+  ${renderHeader("tv-remote")}
 
   <main id="main-content" class="site-main">
     <div class="container">
@@ -599,7 +609,7 @@ function renderAppPolicyPage(app) {
 
           <section class="policy-card" id="functionality">
             <h2>2. App Functionality &amp; Local Operation</h2>
-            <p>${functionalityText}</p>
+            <p>${escapeHtml(functionalityText)}</p>
             <p>${localDataText}</p>
           </section>
 
@@ -680,11 +690,7 @@ function renderSitemap() {
       loc: `${developer.siteUrl}/privacy/${app.slug}.html`,
       lastmod: app.lastUpdatedIso || developer.lastUpdatedIso,
       priority: "0.8"
-    })),
-    { loc: `${developer.siteUrl}/privacy/splitzy.html`, lastmod: "2026-12-11", priority: "0.8" },
-    { loc: `${developer.siteUrl}/privacy/universal-projector-remote.html`, lastmod: "2026-12-22", priority: "0.8" },
-    { loc: `${developer.siteUrl}/privacy/universal-ac-remote.html`, lastmod: "2026-12-22", priority: "0.8" },
-    { loc: `${developer.siteUrl}/privacy/cast-to-tv-screen-mirroring.html`, lastmod: "2026-12-26", priority: "0.8" }
+    }))
   ];
 
   const entries = urls
@@ -712,19 +718,24 @@ Sitemap: ${developer.siteUrl}/sitemap.xml
 `;
 }
 
-// Write all generated files
+// Write generated files (skipping customHtml pages so tailored policies stay intact)
 const privacyDir = path.join(rootDir, "privacy");
 fs.mkdirSync(privacyDir, { recursive: true });
 
 fs.writeFileSync(path.join(rootDir, "index.html"), renderHomePage(), "utf8");
 fs.writeFileSync(path.join(privacyDir, "index.html"), renderGeneralPolicyPage(), "utf8");
 
+let generatedCount = 0;
 for (const app of apps) {
+  if (app.customHtml) continue;
   const outFile = path.join(privacyDir, `${app.slug}.html`);
   fs.writeFileSync(outFile, renderAppPolicyPage(app), "utf8");
+  generatedCount += 1;
 }
 
 fs.writeFileSync(path.join(rootDir, "sitemap.xml"), renderSitemap(), "utf8");
 fs.writeFileSync(path.join(rootDir, "robots.txt"), renderRobots(), "utf8");
 
-console.log(`Generated homepage, general policy, ${apps.length} app policies, sitemap.xml, and robots.txt.`);
+console.log(
+  `Generated homepage, general policy, ${generatedCount} templated app policy, ${apps.length - generatedCount} preserved custom policies, sitemap.xml, and robots.txt.`
+);
